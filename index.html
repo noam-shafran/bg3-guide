@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#b89742">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BG3 Spoilerless Guide</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SVG Icon Definitions (hidden, referenced throughout page) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <!-- Crossed Swords - Combat -->
+        <symbol id="ico-swords" viewBox="0 0 512 512"><path d="M27.4 27.4L72 40l16 80-48 48 48-16 80 16 12.6-44.6L247 190l-65 65 17 96-56 56 56-17 96 17 65-65 66.4 66.4L471 440l16 80-48 48 48-16 80 16-44.6-12.6L456 489l-80-16 48-48-48 16-80-16-12.6 44.6L217 403l65-65-17-96 56-56-56 17-96-17-65 65L37.6 185 72 140l-16-80-48 48 48-16L27.4 27.4z" fill="currentColor" transform="translate(0,0) scale(0.75) translate(85,85)"/></symbol>
+        <!-- Shield -->
+        <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 2.18l7 3.82v4c0 4.52-3.13 8.69-7 9.93C8.13 20.69 5 16.52 5 12V8l7-3.82z" fill="currentColor"/><path d="M12 4.18V22c3.87-1.24 7-5.41 7-9.93V8l-7-3.82z" fill="currentColor" opacity="0.3"/></symbol>
+        <!-- Potion -->
+        <symbol id="ico-potion" viewBox="0 0 24 24"><path d="M9 2v2H8v2h1v1.28C6.23 9.6 5 12.62 5 16c0 3.87 3.13 7 7 7s7-3.13 7-7c0-3.38-1.23-6.4-4-8.72V6h1V4h-1V2H9zm2 2h2v3.12l.56.42C15.68 9.34 17 12.46 17 16c0 2.76-2.24 5-5 5s-5-2.24-5-5c0-3.54 1.32-6.66 3.44-8.46l.56-.42V4z" fill="currentColor"/><circle cx="10" cy="16" r="1.5" fill="currentColor" opacity="0.5"/><circle cx="13" cy="14" r="1" fill="currentColor" opacity="0.5"/></symbol>
+        <!-- Scroll -->
+        <symbol id="ico-scroll" viewBox="0 0 24 24"><path d="M19 3H7c-1.1 0-2 .9-2 2v2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h2v2c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 17H3V9h2v8zm14 4H7V5h12v16z" fill="currentColor"/><path d="M9 7h8v2H9V7zm0 4h8v2H9v-2zm0 4h5v2H9v-2z" fill="currentColor" opacity="0.5"/></symbol>
+        <!-- Campfire -->
+        <symbol id="ico-campfire" viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 5.13 7 9c0 2.38 1.19 4.47 3 5.74V17H8v2h8v-2h-2v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-2.24-7-5-7zm0 2c1.66 0 3 2.24 3 5 0 1.64-.8 3.09-2 3.87V14h-2v-1.13C9.8 12.09 9 10.64 9 9c0-2.76 1.34-5 3-5z" fill="currentColor"/><path d="M6 20h12v2H6z" fill="currentColor" opacity="0.5"/></symbol>
+        <!-- Eye / Perception -->
+        <symbol id="ico-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="currentColor"/></symbol>
+        <!-- Brain / Intelligence -->
+        <symbol id="ico-brain" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-5.6 2.8A5 5 0 002 9.5c0 2.12 1.32 3.92 3.18 4.65A6.98 6.98 0 0012 20a6.98 6.98 0 006.82-5.85A5 5 0 0022 9.5a5 5 0 00-4.4-4.7A7 7 0 0012 2zm0 2a5 5 0 014.33 2.5H12v2h5.95a4.98 4.98 0 01.05.5 3 3 0 01-2.18 2.88l-.82.24V14a5 5 0 01-3 4.58V12h-2v6.58A5 5 0 017 14v-1.88l-.82-.24A3 3 0 014 9a3 3 0 01.05-.5H10V6.5H7.67A5 5 0 0112 4z" fill="currentColor"/></symbol>
+        <!-- Heart / HP -->
+        <symbol id="ico-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></symbol>
+        <!-- Lightning / Bonus Action -->
+        <symbol id="ico-lightning" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8H7z" fill="currentColor"/></symbol>
+        <!-- Footprints / Movement -->
+        <symbol id="ico-movement" viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z" fill="currentColor"/></symbol>
+        <!-- Star / Action -->
+        <symbol id="ico-action" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" fill="currentColor"/></symbol>
+        <!-- Sparkle / Magic -->
+        <symbol id="ico-magic" viewBox="0 0 24 24"><path d="M7.5 5.6L10 7l-1.4 2.5L11 12l-2.5-1.4L6 13l1.4-2.5L5 8l2.5 1.4L9 7 7.5 5.6zm12 9.8L17 14l1.4-2.5L16 9l2.5 1.4L21 8l-1.4 2.5L22 13l-2.5-1.4L18 14l1.5 1.4zM11 15l-2-2-2 2 2 2 2-2zm-3.5-1.5l1.5-1.5-1.5-1.5L6 12l1.5 1.5z" fill="currentColor"/><path d="M19 9l-7.5 7.5L8 13l-1.5 1.5L11.5 19 21 10.5 19 9z" fill="currentColor" opacity="0.6"/></symbol>
+        <!-- D20 Die -->
+        <symbol id="ico-d20" viewBox="0 0 24 24"><path d="M12 2L2 8.5v7L12 22l10-6.5v-7L12 2zm0 2.3l7.5 4.9L12 14.1 4.5 9.2 12 4.3zM4 10.1l7 4.5v6.2l-7-4.5v-6.2zm9 10.7v-6.2l7-4.5v6.2l-7 4.5z" fill="currentColor"/></symbol>
+        <!-- Backpack / Inventory -->
+        <symbol id="ico-backpack" viewBox="0 0 24 24"><path d="M17 4h-2V3c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v1H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-6-1h2v1h-2V3zm6 17H7V6h10v14z" fill="currentColor"/><path d="M9 8h6v2H9V8zm0 4h6v2H9v-2z" fill="currentColor" opacity="0.5"/></symbol>
+        <!-- People / Party -->
+        <symbol id="ico-party" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></symbol>
+        <!-- Map / Exploration -->
+        <symbol id="ico-map" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" fill="currentColor"/></symbol>
+        <!-- Keyboard -->
+        <symbol id="ico-keyboard" viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 12H4V7h16v10zm-9-9h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 3h10v2H7v-2zm7-6h2v2h-2V8zm0 3h2v2h-2v-2zm3-3h2v2h-2V8zm0 3h2v2h-2v-2z" fill="currentColor"/></symbol>
+        <!-- Moon / Rest -->
+        <symbol id="ico-rest" viewBox="0 0 24 24"><path d="M9.5 2c-1.82 0-3.53.5-5 1.35 2.99 1.73 5 4.95 5 8.65s-2.01 6.92-5 8.65c1.47.85 3.18 1.35 5 1.35 5.52 0 10-4.48 10-10S15.02 2 9.5 2z" fill="currentColor"/></symbol>
+        <!-- Flame / Fire surface -->
+        <symbol id="ico-flame" viewBox="0 0 24 24"><path d="M13.5 0.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" fill="currentColor"/></symbol>
+        <!-- Snowflake / Ice surface -->
+        <symbol id="ico-ice" viewBox="0 0 24 24"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22v-2z" fill="currentColor"/></symbol>
+        <!-- Water drop -->
+        <symbol id="ico-water" viewBox="0 0 24 24"><path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zm0 18c-3.35 0-6-2.57-6-6.2 0-2.34 1.95-5.44 6-9.14 4.05 3.7 6 6.79 6 9.14 0 3.63-2.65 6.2-6 6.2z" fill="currentColor"/></symbol>
+        <!-- Skull / Danger -->
+        <symbol id="ico-skull" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12v6c0 1.1.9 2 2 2h3v-2H4v-6c0-4.41 3.59-8 8-8s8 3.59 8 8v6h-3v2h3c1.1 0 2-.9 2-2v-6c0-5.52-4.48-10-10-10z" fill="currentColor"/><circle cx="9" cy="13" r="1.5" fill="currentColor"/><circle cx="15" cy="13" r="1.5" fill="currentColor"/><path d="M10 18h4v2h-4z" fill="currentColor" opacity="0.5"/></symbol>
+        <!-- Checkmark -->
+        <symbol id="ico-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/></symbol>
+        <!-- X mark -->
+        <symbol id="ico-x" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" fill="currentColor"/></symbol>
+        <!-- Arrow up / High ground -->
+        <symbol id="ico-highground" viewBox="0 0 24 24"><path d="M12 2L4 14h5v8h6v-8h5L12 2zm0 3.5L17 13h-3v7h-4v-7H7l5-7.5z" fill="currentColor"/></symbol>
+        <!-- Coins / Gold -->
+        <symbol id="ico-coins" viewBox="0 0 24 24"><path d="M12 2C8.14 2 5 3.57 5 5.5V11c0 1.93 3.14 3.5 7 3.5s7-1.57 7-3.5V5.5C19 3.57 15.86 2 12 2zm0 2c3.31 0 5 1.12 5 1.5S15.31 7 12 7 7 5.88 7 5.5 8.69 4 12 4zM7 8.08c1.38.57 3.11.92 5 .92s3.62-.35 5-.92V11c0 .38-1.69 1.5-5 1.5S7 11.38 7 11V8.08z" fill="currentColor"/><path d="M5 14v3.5c0 1.93 3.14 3.5 7 3.5s7-1.57 7-3.5V14c-1.44.88-3.9 1.5-7 1.5s-5.56-.62-7-1.5zm0 2.58c1.38.57 3.11.92 5 .92s3.62-.35 5-.92V19c0 .38-1.69 1-5 1s-5-.62-5-1v-1.42z" fill="currentColor" opacity="0.6"/></symbol>
+        <!-- Concentration -->
+        <symbol id="ico-concentration" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/><path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" fill="currentColor" opacity="0.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+        <!-- Cleric / Holy symbol -->
+        <symbol id="ico-cleric" viewBox="0 0 24 24"><path d="M11 2v5H6v4h5v5h-5v4h5v2h2v-2h5v-4h-5v-5h5V7h-5V2h-2z" fill="currentColor"/></symbol>
+        <!-- Wizard hat -->
+        <symbol id="ico-wizard" viewBox="0 0 24 24"><path d="M12 2L6 18h12L12 2zm0 4l3.5 10h-7L12 6z" fill="currentColor"/><path d="M4 20h16v2H4z" fill="currentColor"/></symbol>
+        <!-- Dagger / Rogue -->
+        <symbol id="ico-rogue" viewBox="0 0 24 24"><path d="M14.5 2.5L13 4l-2.5-1.5L12 5l-3 3 1.5 1.5L8 12l4-2.5L14.5 12l-2.5-2.5L15 7l2.5-2.5L16 3l-1.5 1.5L14.5 2.5z" fill="currentColor"/><path d="M6.5 13.5l-3 3 1 1 3-3-1-1zm-2 5l-2 2 1.5 1.5 2-2-1.5-1.5z" fill="currentColor"/></symbol>
+        <!-- Axe / Barbarian -->
+        <symbol id="ico-barbarian" viewBox="0 0 24 24"><path d="M8.27 3L4 7.27v2.51L12.73 1H10.2L8.27 3zM4 15.78V18.3L19.73 2.57l-1.42-1.42L4 15.78zM20 8.22V5.7L5.7 20H8.22L20 8.22zM15.73 21L20 16.73V14.2L11.27 23H13.8l1.93-2z" fill="currentColor"/></symbol>
+        <!-- Sword / Fighter -->
+        <symbol id="ico-fighter" viewBox="0 0 24 24"><path d="M19.78 2.2L18.36.78 12 7.14 5.64.78 4.22 2.2 10.59 8.56l-5.3 5.3-1.42-1.41L2.46 13.86l4.24 4.24 1.42-1.42-1.42-1.42 5.3-5.3 5.3 5.3-1.42 1.42 1.42 1.42 4.24-4.24-1.42-1.42-1.42 1.42-5.3-5.3L19.78 2.2z" fill="currentColor"/></symbol>
+        <!-- Praying / Paladin -->
+        <symbol id="ico-paladin" viewBox="0 0 24 24"><path d="M12 2L8 6v4l-4 6h2l3-4.5V17H7v2h4v3h2v-3h4v-2h-2v-5.5L18 16h2l-4-6V6l-4-4zm0 2.83L14 7v3.17L12 14l-2-3.83V7l2-2.17z" fill="currentColor"/></symbol>
+        <!-- Wolf / Druid -->
+        <symbol id="ico-druid" viewBox="0 0 24 24"><path d="M12 3c-1.62 0-3.1.58-4.26 1.53C5.64 4.18 3.5 5.4 2 7.5c2 0 3.5.5 4.5 1.5-1 .5-2 1.5-2.5 3C5.5 14 7 16 9 17v3c0 1.1.9 2 2 2h2c1.1 0 2-.9 2-2v-3c2-1 3.5-3 5-5-.5-1.5-1.5-2.5-2.5-3 1-1 2.5-1.5 4.5-1.5-1.5-2.1-3.64-3.32-5.74-2.97C15.1 3.58 13.62 3 12 3zm0 2c1.4 0 2.65.57 3.56 1.48l.7.7.95-.25c.7-.18 1.44-.14 2.18.07-.78.44-1.5 1.05-1.89 1.88l-.41.9.74.66c.6.53 1.11 1.16 1.51 1.96C17.84 13.5 16.5 15 15 16l-1 .67V20h-4v-3.33L9 16c-1.5-1-2.84-2.5-4.34-3.6.4-.8.91-1.43 1.51-1.96l.74-.66-.41-.9c-.39-.83-1.11-1.44-1.89-1.88.74-.21 1.48-.25 2.18-.07l.95.25.7-.7A4.98 4.98 0 0112 5z" fill="currentColor"/></symbol>
+        <!-- Harp / Bard -->
+        <symbol id="ico-bard" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6zm-2 16a2 2 0 110-4 2 2 0 010 4z" fill="currentColor"/></symbol>
+        <!-- Warlock eye -->
+        <symbol id="ico-warlock" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+        <!-- Bow / Ranger -->
+        <symbol id="ico-ranger" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-1.85.63-3.55 1.69-4.9L12 16l6.31-8.9A7.96 7.96 0 0120 12c0 4.41-3.59 8-8 8z" fill="currentColor"/></symbol>
+        <!-- Monk fist -->
+        <symbol id="ico-monk" viewBox="0 0 24 24"><path d="M18.5 10c-.83 0-1.5.67-1.5 1.5v.5h-2V8.5c0-.83-.67-1.5-1.5-1.5S12 7.67 12 8.5V12h-1V5.5c0-.83-.67-1.5-1.5-1.5S8 4.67 8 5.5V12H7V7.5C7 6.67 6.33 6 5.5 6S4 6.67 4 7.5v8c0 3.04 2.46 5.5 5.5 5.5h5c3.04 0 5.5-2.46 5.5-5.5v-4c0-.83-.67-1.5-1.5-1.5z" fill="currentColor"/></symbol>
+        <!-- Bow arrow / Sorcerer -->
+        <symbol id="ico-sorcerer" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8H7z" fill="currentColor"/></symbol>
+    </svg>
+
+    <div class="hero">
+        <h1>Baldur's Gate 3</h1>
+        <p class="subtitle">Spoilerless Survival Guide</p>
+    </div>
+
+    <nav class="nav-bar" id="navbar">
+        <ul class="nav-links">
+            <li><a href="#basics"><svg class="nav-icon"><use href="#ico-check"/></svg>Basics</a></li>
+            <li><a href="#combat"><svg class="nav-icon"><use href="#ico-swords"/></svg>Combat</a></li>
+            <li><a href="#abilities"><svg class="nav-icon"><use href="#ico-d20"/></svg>Abilities</a></li>
+            <li><a href="#classes"><svg class="nav-icon"><use href="#ico-shield"/></svg>Classes</a></li>
+            <li><a href="#companions"><svg class="nav-icon"><use href="#ico-party"/></svg>Companions</a></li>
+            <li><a href="#shadowheart"><svg class="nav-icon"><use href="#ico-cleric"/></svg>Shadowheart</a></li>
+            <li><a href="#spells"><svg class="nav-icon"><use href="#ico-magic"/></svg>Spells</a></li>
+            <li><a href="#surfaces"><svg class="nav-icon"><use href="#ico-flame"/></svg>Surfaces</a></li>
+            <li><a href="#exploration"><svg class="nav-icon"><use href="#ico-map"/></svg>Exploration</a></li>
+            <li><a href="#inventory"><svg class="nav-icon"><use href="#ico-backpack"/></svg>Inventory</a></li>
+            <li><a href="#resting"><svg class="nav-icon"><use href="#ico-rest"/></svg>Resting</a></li>
+            <li><a href="#hotkeys"><svg class="nav-icon"><use href="#ico-keyboard"/></svg>Hotkeys</a></li>
+        </ul>
+    </nav>
+
+    <div class="search-bar">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search the guide..." autocomplete="off">
+    </div>
+
+    <div class="container" id="content">
+
+        <!-- ============================================================ -->
+        <!-- BASICS -->
+        <!-- ============================================================ -->
+        <div class="card" id="basics">
+            <h2>
+                <svg class="section-icon"><use href="#ico-check"/></svg>
+                The Dos &amp; Don'ts
+            </h2>
+
+            <h3><svg class="sub-icon"><use href="#ico-check"/></svg> The Dos</h3>
+            <ul>
+                <li><span class="highlight">Long Rest Frequently:</span> Triggers crucial story events, companion dialogues, and romances. Many quest updates only happen at camp.</li>
+                <li><span class="highlight">Use the Environment:</span> Drop chandeliers, ignite barrels, push enemies off ledges with <strong>Shove</strong> <kbd>V</kbd>, and stack crates to reach hidden areas.</li>
+                <li><span class="highlight">Talk to Animals &amp; Dead:</span> The spells <em>Speak with Animals</em> and <em>Speak with Dead</em> unlock alternate routes, hidden loot, and story clues invisible to other players.</li>
+                <li><span class="highlight">"Examine" Everything:</span> Right-click enemies and select <strong>Examine</strong> to see their HP, AC, resistances, and immunities before committing to an attack.</li>
+                <li><span class="highlight">Quicksave Obsessively:</span> Press <kbd>F5</kbd> before every conversation, fight, and chest. Traps, ambushes, and surprise skill checks are everywhere.</li>
+                <li><span class="highlight">Try Different Approaches:</span> Most encounters have a combat, stealth, dialogue, and environmental solution. If something feels impossible, look for another way.</li>
+                <li><span class="highlight">Hold Alt to Highlight Items:</span> Objects on the ground are easy to miss. Holding <kbd>Alt</kbd> reveals every lootable item and interactable object nearby.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-x"/></svg> The Don'ts</h3>
+            <ul>
+                <li><span class="highlight">Don't Fear Failed Rolls:</span> A failed check often leads to the most memorable, messy, and fun outcomes. The game is designed for failure.</li>
+                <li><span class="highlight">Don't Hoard Consumables:</span> Use your speed potions, elemental arrows, and magic scrolls. The game is generous with loot—if you finish with a full inventory, you wasted resources.</li>
+                <li><span class="highlight">Don't Stress About Classes:</span> You can completely respec any character from Level 1 by talking to <strong>Withers</strong> at your camp for 100 gold.</li>
+                <li><span class="highlight">Don't Rush the Main Quest:</span> Explore every nook. Rushing the main path will leave you under-leveled and missing some of the best content in the game.</li>
+                <li><span class="highlight">Don't Ignore Companion Dialogue:</span> When a companion has an <strong>exclamation mark (!)</strong> above their head, talk to them. These are time-sensitive and can be missed.</li>
+                <li><span class="highlight">Don't Sell Books Without Reading:</span> Many books teach permanent spells (for Wizards) or contain clues for puzzles. Right-click → <strong>Read</strong> before selling.</li>
+            </ul>
+
+            <div class="tip-box">Toggle <strong>Karmic Dice</strong> in Settings → Gameplay if dice rolls feel streaky. It prevents long runs of bad (or good) luck.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- COMBAT -->
+        <!-- ============================================================ -->
+        <div class="card" id="combat">
+            <h2>
+                <svg class="section-icon"><use href="#ico-swords"/></svg>
+                Combat Mastery
+            </h2>
+
+            <h3><svg class="sub-icon"><use href="#ico-action"/></svg> The Action Economy</h3>
+            <p>Every turn you have three resource types. Winning fights means spending all three efficiently:</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(74,143,212,0.15)">
+                        <svg style="fill:var(--blue)"><use href="#ico-movement"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--blue)">Movement</h4>
+                        <p>~9m (30ft) per turn. Reposition to high ground, flank enemies, or escape danger zones. Costs nothing.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(229,199,119,0.15)">
+                        <svg style="fill:var(--light-gold)"><use href="#ico-action"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--light-gold)">Action</h4>
+                        <p>Your main power: attack, cast a spell, use an item, Dash (double movement), Disengage, Help, or Hide.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(230,126,34,0.15)">
+                        <svg style="fill:var(--orange)"><use href="#ico-lightning"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--orange)">Bonus Action</h4>
+                        <p>Quick utility: drink a potion, Shove, offhand attack, or cast certain spells (like Healing Word).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">You also have a <strong>Reaction</strong> that triggers automatically outside your turn—Opportunity Attacks, Shield spell, Counterspell, etc. Press <kbd>L</kbd> to configure which reactions are automatic.</div>
+
+            <h3><svg class="sub-icon"><use href="#ico-highground"/></svg> High Ground Advantage</h3>
+            <p>Positioning is everything. Being elevated gives massive bonuses:</p>
+            <ul>
+                <li><strong>+2 to attack rolls</strong> when 2.5m+ above your target</li>
+                <li><strong>Extended range</strong> on all ranged attacks and spells</li>
+                <li><strong>-2 penalty</strong> imposed on enemies attacking upward at you</li>
+                <li>Enemies below cannot perform melee attacks against you (unless they have reach)</li>
+            </ul>
+            <div class="tip-box">At the start of every fight, look for stairs, ledges, or crates. Move your ranged characters and spellcasters to high ground before doing anything else.</div>
+
+            <h3><svg class="sub-icon"><use href="#ico-eye"/></svg> Stealth &amp; Surprise</h3>
+            <ul>
+                <li><strong>Separate your party</strong> before ambushes: ungroup with <kbd>G</kbd>, sneak one character into position, then initiate combat for a Surprise Round.</li>
+                <li>In a <strong>Surprise Round</strong>, enemies cannot act—you get a full free turn.</li>
+                <li>Hold <kbd>Shift</kbd> to see enemy <strong>vision cones</strong>, letting you plan stealth routes.</li>
+                <li>Use <strong>Minor Illusion</strong> to lure enemies into traps or separate them from groups.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-skull"/></svg> Death &amp; Dying</h3>
+            <ul>
+                <li>When a character hits <strong>0 HP</strong>, they are <em>Downed</em>—not dead. They roll Death Saving Throws each turn (3 successes = stabilize, 3 failures = death).</li>
+                <li>Use <strong>Healing Word</strong> (bonus action, 60ft range) to bring them back instantly. This is the best revival spell in the game.</li>
+                <li>The <strong>Help</strong> action (free, melee range) stabilizes a downed ally without using a spell slot.</li>
+                <li>If someone <em>does</em> die, talk to <strong>Withers</strong> at camp to resurrect them for 200 gold.</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ABILITY SCORES -->
+        <!-- ============================================================ -->
+        <div class="card" id="abilities">
+            <h2>
+                <svg class="section-icon"><use href="#ico-d20"/></svg>
+                Ability Scores &amp; Skills
+            </h2>
+            <p>Six stats define every character. Each adds a <strong>modifier</strong> to dice rolls: Modifier = (Score − 10) ÷ 2, rounded down.</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(201,64,64,0.15)">
+                        <svg style="fill:var(--red)"><use href="#ico-fighter"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--red)">Strength (STR)</h4>
+                        <p>Melee attack/damage, carry weight, Athletics checks, jump distance. Key for Fighters, Paladins, Barbarians.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(92,184,92,0.15)">
+                        <svg style="fill:var(--green)"><use href="#ico-rogue"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--green)">Dexterity (DEX)</h4>
+                        <p>Ranged attacks, AC (armor class), Stealth, Acrobatics, initiative. Key for Rogues, Rangers, Monks.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(230,126,34,0.15)">
+                        <svg style="fill:var(--orange)"><use href="#ico-heart"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--orange)">Constitution (CON)</h4>
+                        <p>Hit points per level, concentration saves. Important for <strong>everyone</strong>—never dump this below 12.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(74,143,212,0.15)">
+                        <svg style="fill:var(--blue)"><use href="#ico-wizard"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--blue)">Intelligence (INT)</h4>
+                        <p>Arcana, History, Investigation, Nature. Spellcasting stat for Wizards. Also unlocks many dialogue options.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(155,89,182,0.15)">
+                        <svg style="fill:var(--purple)"><use href="#ico-eye"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--purple)">Wisdom (WIS)</h4>
+                        <p>Perception (find traps!), Insight (detect lies), Survival. Spellcasting stat for Clerics, Druids, Rangers.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(26,188,156,0.15)">
+                        <svg style="fill:var(--teal)"><use href="#ico-warlock"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--teal)">Charisma (CHA)</h4>
+                        <p>Persuasion, Deception, Intimidation, Performance. Spellcasting stat for Warlocks, Sorcerers, Bards, Paladins.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">The most impactful stats for a first playthrough: <strong>Charisma</strong> (for dialogue) on your main character, and <strong>Wisdom</strong> (for Perception) on at least one companion.</div>
+
+            <h3>Modifier Quick Reference</h3>
+            <div class="diagram">Score:     8   10   12   14   16   18   20
+Modifier: -1    0   +1   +2   +3   +4   +5</div>
+
+            <h3>Proficiency &amp; Ability Checks</h3>
+            <p>When you make a skill check (e.g., Persuasion), you roll a d20 and add:</p>
+            <ul>
+                <li><strong>Ability Modifier</strong> (from the relevant stat)</li>
+                <li><strong>Proficiency Bonus</strong> (+2 at level 1, scaling to +4 by level 9) — only if you're proficient in that skill</li>
+                <li><strong>Guidance</strong> (+1d4) — cast this on yourself before every important check!</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- CLASSES -->
+        <!-- ============================================================ -->
+        <div class="card" id="classes">
+            <h2>
+                <svg class="section-icon"><use href="#ico-shield"/></svg>
+                Class Overview
+            </h2>
+            <p>Every class is viable. Pick what sounds fun—you can always respec later. Here's a quick summary to help choose:</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(201,64,64,0.15)">
+                        <svg style="fill:var(--red)"><use href="#ico-barbarian"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--red)">Barbarian</h4>
+                        <p><strong>Beginner-friendly.</strong> Rage for damage resistance, huge HP, simple but devastating melee. No spells to manage.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(26,188,156,0.15)">
+                        <svg style="fill:var(--teal)"><use href="#ico-bard"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--teal)">Bard</h4>
+                        <p><strong>The face.</strong> Best at dialogue (CHA-based), support spells, Bardic Inspiration buffs. Jack-of-all-trades utility.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(229,199,119,0.15)">
+                        <svg style="fill:var(--light-gold)"><use href="#ico-cleric"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--light-gold)">Cleric</h4>
+                        <p><strong>Swiss army knife.</strong> Healing, buffs, armor, and damage. Domain choice radically changes playstyle. Very powerful.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(92,184,92,0.15)">
+                        <svg style="fill:var(--green)"><use href="#ico-druid"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--green)">Druid</h4>
+                        <p><strong>Shapeshifter.</strong> Wild Shape into beasts, summon animals, control terrain. Versatile but complex.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(201,64,64,0.15)">
+                        <svg style="fill:var(--red)"><use href="#ico-fighter"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--red)">Fighter</h4>
+                        <p><strong>Reliable damage machine.</strong> Action Surge (extra action per short rest), heavy armor, multi-attack. Great for beginners.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(155,89,182,0.15)">
+                        <svg style="fill:var(--purple)"><use href="#ico-monk"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--purple)">Monk</h4>
+                        <p><strong>Lightning speed.</strong> Flurry of Blows, stunning strikes, high mobility. Ki points recharge on short rest.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(229,199,119,0.15)">
+                        <svg style="fill:var(--light-gold)"><use href="#ico-paladin"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--light-gold)">Paladin</h4>
+                        <p><strong>Tank + burst damage.</strong> Divine Smite deals massive extra damage on hits. Heavy armor, healing, auras. Excellent choice.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(92,184,92,0.15)">
+                        <svg style="fill:var(--green)"><use href="#ico-ranger"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--green)">Ranger</h4>
+                        <p><strong>Nature warrior.</strong> Ranged specialist with animal companion option. Gets free Speak with Animals.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(92,184,92,0.15)">
+                        <svg style="fill:var(--green)"><use href="#ico-rogue"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--green)">Rogue</h4>
+                        <p><strong>Skill monkey + sneak attack.</strong> Expertise in skills, massive single-target damage from stealth. Great out of combat.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(74,143,212,0.15)">
+                        <svg style="fill:var(--blue)"><use href="#ico-sorcerer"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--blue)">Sorcerer</h4>
+                        <p><strong>Spell artillery.</strong> Metamagic lets you Twin/Quicken spells. Fewer known spells but more flexible casting.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(155,89,182,0.15)">
+                        <svg style="fill:var(--purple)"><use href="#ico-warlock"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--purple)">Warlock</h4>
+                        <p><strong>Eldritch Blast machine.</strong> Few spell slots but they recharge on short rest. Eldritch Blast scales beautifully. Great for beginners.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(74,143,212,0.15)">
+                        <svg style="fill:var(--blue)"><use href="#ico-wizard"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--blue)">Wizard</h4>
+                        <p><strong>Spell library.</strong> Largest spell list in the game. Can learn spells from scrolls. Fragile but incredibly versatile.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">For a first playthrough, <strong>Paladin</strong> is widely recommended—tanky, deals huge damage, has Charisma for dialogue, and can heal in a pinch. <strong>Fighter</strong> and <strong>Barbarian</strong> are the simplest to play.</div>
+
+            <h3>Party Composition</h3>
+            <p>A balanced 4-member party should cover these roles:</p>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-shield"/></svg> <strong>Tank/Frontline:</strong> Fighter, Barbarian, or Paladin — absorbs damage and controls positioning</li>
+                <li><svg class="icon-inline"><use href="#ico-heart"/></svg> <strong>Healer/Support:</strong> Cleric or Druid — keeps the party alive and provides buffs</li>
+                <li><svg class="icon-inline"><use href="#ico-swords"/></svg> <strong>Damage Dealer:</strong> Rogue, Warlock, Ranger — focuses on eliminating threats</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Utility Caster:</strong> Wizard, Bard, Sorcerer — provides crowd control and problem-solving spells</li>
+            </ul>
+            <div class="info-box">The game's default party of <strong>You (any class) + Shadowheart (Cleric) + Gale (Wizard) + Lae'zel (Fighter)</strong> covers all four roles. Swap Lae'zel for <strong>Astarion (Rogue)</strong> if you want more stealth/lockpicking.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- COMPANIONS -->
+        <!-- ============================================================ -->
+        <div class="card" id="companions">
+            <h2>
+                <svg class="section-icon"><use href="#ico-party"/></svg>
+                Companion Quick Reference
+            </h2>
+            <p>You can bring 3 companions with you. All companions can be fully respecced at <strong>Withers</strong> in your camp for 100 gold. Here's who they are (no story spoilers):</p>
+
+            <div class="companion-grid">
+                <div class="companion-card">
+                    <div class="companion-header">
+                        <div class="companion-icon" style="background:rgba(229,199,119,0.15)">
+                            <svg style="fill:var(--light-gold)"><use href="#ico-cleric"/></svg>
+                        </div>
+                        <div>
+                            <div class="companion-name">Shadowheart</div>
+                            <div class="companion-class">Trickery Cleric · Half-Elf</div>
+                        </div>
+                    </div>
+                    <p>Your healer/support. Bless, Guidance, and Healing Word make her indispensable. Consider respeccing to Life or Light domain for stronger healing/damage.</p>
+                </div>
+                <div class="companion-card">
+                    <div class="companion-header">
+                        <div class="companion-icon" style="background:rgba(74,143,212,0.15)">
+                            <svg style="fill:var(--blue)"><use href="#ico-wizard"/></svg>
+                        </div>
+                        <div>
+                            <div class="companion-name">Gale</div>
+                            <div class="companion-class">Evocation Wizard · Human</div>
+                        </div>
+                    </div>
+                    <p>Magical nuke. Can learn spells from scrolls. Fireball, Counterspell, Haste—he does it all. Keep him on high ground and out of melee.</p>
+                </div>
+                <div class="companion-card">
+                    <div class="companion-header">
+                        <div class="companion-icon" style="background:rgba(201,64,64,0.15)">
+                            <svg style="fill:var(--red)"><use href="#ico-fighter"/></svg>
+                        </div>
+                        <div>
+                            <div class="companion-name">Lae'zel</div>
+                            <div class="companion-class">Battle Master Fighter · Githyanki</div>
+                        </div>
+                    </div>
+                    <p>Melee powerhouse. Action Surge, heavy armor, multi-attack. Githyanki racial abilities give her bonus jumps and Misty Step. Best frontliner early.</p>
+                </div>
+                <div class="companion-card">
+                    <div class="companion-header">
+                        <div class="companion-icon" style="background:rgba(92,184,92,0.15)">
+                            <svg style="fill:var(--green)"><use href="#ico-rogue"/></svg>
+                        </div>
+                        <div>
+                            <div class="companion-name">Astarion</div>
+                            <div class="companion-class">Arcane Trickster Rogue · High Elf</div>
+                        </div>
+                    </div>
+                    <p>Stealth, lockpicking, pickpocketing, and massive Sneak Attack damage. His unique vampire bite ability is a useful self-heal.</p>
+                </div>
+                <div class="companion-card">
+                    <div class="companion-header">
+                        <div class="companion-icon" style="background:rgba(155,89,182,0.15)">
+                            <svg style="fill:var(--purple)"><use href="#ico-warlock"/></svg>
+                        </div>
+                        <div>
+                            <div class="companion-name">Wyll</div>
+                            <div class="companion-class">Fiend Warlock · Human</div>
+                        </div>
+                    </div>
+                    <p>Eldritch Blast sniper. Spell slots recharge on short rest, making him resource-efficient. His Fiend pact gives temp HP on kills.</p>
+                </div>
+                <div class="companion-card">
+                    <div class="companion-header">
+                        <div class="companion-icon" style="background:rgba(230,126,34,0.15)">
+                            <svg style="fill:var(--orange)"><use href="#ico-barbarian"/></svg>
+                        </div>
+                        <div>
+                            <div class="companion-name">Karlach</div>
+                            <div class="companion-class">Berserker Barbarian · Tiefling</div>
+                        </div>
+                    </div>
+                    <p>Rage machine. Damage resistance while raging, Frenzy for bonus action attacks. Fire resistance from her Tiefling heritage. Pure aggression.</p>
+                </div>
+            </div>
+
+            <details>
+                <summary>Later Companions (click to expand — names only, no spoilers)</summary>
+                <div class="details-content">
+                    <ul>
+                        <li><strong>Halsin</strong> — Druid. Nature's champion with powerful Wild Shape. Available later in Act 1.</li>
+                        <li><strong>Jaheira</strong> — Druid. Returning character from BG1/BG2. Strong spellcasting and melee hybrid.</li>
+                        <li><strong>Minsc &amp; Boo</strong> — Ranger. Iconic duo from previous games. Boo is a miniature giant space hamster. Yes, really.</li>
+                        <li><strong>Minthara</strong> — Paladin. Requires specific (dark) choices to recruit. Powerful Oath of Vengeance build.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SHADOWHEART -->
+        <!-- ============================================================ -->
+        <div class="card" id="shadowheart">
+            <h2>
+                <svg class="section-icon"><use href="#ico-cleric"/></svg>
+                Shadowheart: Your Force Multiplier
+            </h2>
+            <p>Shadowheart is a Trickery Domain Cleric and likely your most important party member. Her true strength is <strong>utility, buffs, and battlefield control</strong>—not healing everyone to 100%.</p>
+
+            <h3><svg class="sub-icon"><use href="#ico-concentration"/></svg> Vital Rules</h3>
+            <ul>
+                <li><strong>The Concentration Rule:</strong> You can only concentrate on ONE major spell at a time (marked with a <svg class="icon-inline"><use href="#ico-concentration"/></svg> icon). Taking damage forces a Constitution save—fail it and the spell drops. This is why CON matters on casters.</li>
+                <li><strong>The Healer Myth:</strong> Do <em>not</em> waste actions topping everyone off during combat. Healing in this game is for <strong>preventing death</strong>—bringing allies back from 0 HP. One Healing Word to revive is worth more than three Cure Wounds to top off.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-magic"/></svg> Battle Plan</h3>
+
+            <h4>Phase 1: Before Combat (Prep)</h4>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-heart"/></svg> Cast <strong>Aid</strong> (Level 2+) — permanently increases max HP for 3 allies until next long rest</li>
+                <li><svg class="icon-inline"><use href="#ico-shield"/></svg> Cast <strong>Warding Bond</strong> — grants an ally +1 AC and resistance to all damage (optional, costs her HP)</li>
+                <li><svg class="icon-inline"><use href="#ico-eye"/></svg> Cast <strong>Guidance</strong> on whoever is about to make a skill check (+1d4 bonus)</li>
+            </ul>
+
+            <h4>Phase 2: Turn 1 (Priority)</h4>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>BLESS</strong> (Level 1, Concentration) — targets 3 allies, adds +1d4 to ALL attack rolls and saving throws. This is the single most impactful early-game spell. Cast it first, every fight.</li>
+            </ul>
+
+            <h4>Phase 3: Turns 2+ (Flow)</h4>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(229,199,119,0.15)">
+                        <svg style="fill:var(--light-gold)"><use href="#ico-action"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Action Options</h4>
+                        <p><strong>Guiding Bolt</strong> — ranged nuke + gives next attacker advantage<br>
+                        <strong>Sacred Flame</strong> — free cantrip damage (no spell slot)<br>
+                        <strong>Spirit Guardians</strong> (Level 5+) — devastating AOE aura</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(230,126,34,0.15)">
+                        <svg style="fill:var(--orange)"><use href="#ico-lightning"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Bonus Action Options</h4>
+                        <p><strong>Healing Word</strong> — revive downed ally at 60ft range (MVP spell)<br>
+                        <strong>Spiritual Weapon</strong> — summons a floating weapon that attacks each turn</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">Bless requires Concentration. If Shadowheart takes damage, she must pass a Constitution save or lose Bless. Keep her in the back line!</div>
+
+            <details>
+                <summary>Respec Suggestion: Life Domain</summary>
+                <div class="details-content">
+                    <p>Shadowheart's default Trickery Domain is considered one of the weaker cleric domains. If you want her to be a better healer, respec her at Withers into <strong>Life Domain</strong>:</p>
+                    <ul>
+                        <li>Heavy armor proficiency (much tankier)</li>
+                        <li>All healing spells get bonus healing equal to 2 + spell level</li>
+                        <li>Disciple of Life makes even Healing Word significantly stronger</li>
+                        <li>Preserves all her core functionality (Bless, Guidance, etc.)</li>
+                    </ul>
+                    <p>Alternatively, <strong>Light Domain</strong> gives her Fireball and powerful AOE damage while keeping full cleric utility.</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SPELLS & MAGIC -->
+        <!-- ============================================================ -->
+        <div class="card" id="spells">
+            <h2>
+                <svg class="section-icon"><use href="#ico-magic"/></svg>
+                Spells &amp; Magic
+            </h2>
+
+            <h3><svg class="sub-icon"><use href="#ico-scroll"/></svg> Spell Slot Basics</h3>
+            <p>Spells cost <strong>spell slots</strong> to cast. Cantrips are free and unlimited. Slots are consumed when cast and restored by resting:</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(155,89,182,0.15)">
+                        <svg style="fill:var(--purple)"><use href="#ico-rest"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Long Rest Recovery</h4>
+                        <p>Most casters (Wizard, Cleric, Druid, Sorcerer, Bard, Paladin, Ranger) restore ALL spell slots on a long rest.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(230,126,34,0.15)">
+                        <svg style="fill:var(--orange)"><use href="#ico-campfire"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Short Rest Recovery</h4>
+                        <p><strong>Warlocks</strong> restore ALL spell slots on short rest (2 free per long rest). Also restores: Fighter Action Surge, Monk Ki Points, Bard Inspiration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3><svg class="sub-icon"><use href="#ico-magic"/></svg> Must-Have Spells (Early Game)</h3>
+
+            <h4>Best Cantrips (Free, Unlimited)</h4>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Guidance</strong> (Cleric/Druid) — +1d4 to any ability check. Cast before every skill check, always.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Eldritch Blast</strong> (Warlock) — 1d10 force damage, scales to multiple beams. The best damage cantrip in the game.</li>
+                <li><svg class="icon-inline"><use href="#ico-flame"/></svg> <strong>Fire Bolt</strong> (Wizard/Sorcerer) — 1d10 fire damage, ignites surfaces and objects.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Minor Illusion</strong> (Bard/Warlock/Wizard) — Lure enemies to investigate. You stay hidden while casting.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Mage Hand</strong> (Wizard/Warlock) — Summon a spectral hand. Disarm traps, press buttons, distract enemies from safety.</li>
+            </ul>
+
+            <h4>Best Level 1 Spells</h4>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Bless</strong> — +1d4 to attacks and saves for 3 allies. The single best buff at low levels.</li>
+                <li><svg class="icon-inline"><use href="#ico-heart"/></svg> <strong>Healing Word</strong> — Bonus action, 60ft range heal. Use to revive downed allies, not for topping off HP.</li>
+                <li><svg class="icon-inline"><use href="#ico-shield"/></svg> <strong>Shield</strong> (Reaction) — +5 AC until next turn. Wizards and Sorcerers should always have this prepared.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Magic Missile</strong> — Guaranteed 3d4+3 damage, never misses. Excellent for finishing low-HP enemies.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Thunderwave</strong> — 2d8 damage + pushes enemies back. Amazing near ledges for instant kills.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Command</strong> — Force an enemy to Grovel (prone), Flee, or Drop their weapon. No damage but incredible control.</li>
+            </ul>
+
+            <h4>Best Level 2 Spells</h4>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-heart"/></svg> <strong>Aid</strong> — Increases max HP for 3 allies. Lasts until long rest. Cast this every morning at camp.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Hold Person</strong> — Paralyzes a humanoid. Paralyzed = auto-crit from melee. Devastating combo.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Misty Step</strong> — Bonus action teleport 18m. Escape grapples, reach high ground, reposition instantly.</li>
+                <li><svg class="icon-inline"><use href="#ico-magic"/></svg> <strong>Silence</strong> — Creates a zone where no spells can be cast. Shut down enemy mages completely.</li>
+            </ul>
+
+            <div class="tip-box"><strong>Wizards</strong> can learn spells permanently by right-clicking scrolls and selecting "Learn Spell" (costs gold). Always buy and learn scrolls from vendors!</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SURFACES -->
+        <!-- ============================================================ -->
+        <div class="card" id="surfaces">
+            <h2>
+                <svg class="section-icon"><use href="#ico-flame"/></svg>
+                Surface &amp; Elemental Interactions
+            </h2>
+            <p>Surfaces are environmental effects that change the battlefield. Understanding combinations wins fights:</p>
+
+            <div class="scroll-x">
+                <table class="surface-table">
+                    <thead>
+                        <tr>
+                            <th>Surface</th>
+                            <th>Effect</th>
+                            <th>Interaction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#e25822"></span><strong>Fire</strong></td>
+                            <td>1d4 fire dmg/turn, applies Burning</td>
+                            <td>Ignites Oil/Grease → explosion. Melts Ice → Water. Creates Steam from Water.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#b8860b"></span><strong>Grease/Oil</strong></td>
+                            <td>Difficult terrain, can slip (Prone)</td>
+                            <td>Fire → massive explosion + fire surface. Very dangerous near allies!</td>
+                        </tr>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#4fc3f7"></span><strong>Water</strong></td>
+                            <td>Conducts electricity, can make Wet</td>
+                            <td>Lightning → Electrified Water (1d4 lightning dmg). Cold → Ice. Fire → Steam (obscures vision).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#b3e5fc"></span><strong>Ice</strong></td>
+                            <td>Difficult terrain, chance to fall Prone</td>
+                            <td>Fire → melts to Water. Excellent for slowing melee enemies.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#76ff03"></span><strong>Poison</strong></td>
+                            <td>1d4 poison dmg/turn</td>
+                            <td>Fire → explodes into fire surface. Can be dipped on weapons.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#cddc39"></span><strong>Acid</strong></td>
+                            <td>−2 AC penalty (no save!)</td>
+                            <td>One of the strongest debuffs—melts armor with no save required.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="surface-dot" style="background:#424242"></span><strong>Darkness</strong></td>
+                            <td>Blinds all inside without Darkvision</td>
+                            <td>Countered by Daylight spell or light sources. Characters with Darkvision are unaffected.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tip-box"><strong>Weapon Dipping:</strong> You can dip weapons into any surface as a bonus action. Dipping into fire adds 1d4 fire damage to your next attack. Dipping into poison adds 1d4 poison damage. This is free extra damage—use it!</div>
+
+            <div class="warning-box">Create Water + Lightning = Electrified Water is one of the strongest combos but hurts allies too. Position carefully or use it when your party is clear.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- EXPLORATION -->
+        <!-- ============================================================ -->
+        <div class="card" id="exploration">
+            <h2>
+                <svg class="section-icon"><use href="#ico-map"/></svg>
+                Exploration &amp; World Tips
+            </h2>
+
+            <h3><svg class="sub-icon"><use href="#ico-eye"/></svg> Don't Miss These</h3>
+            <ul>
+                <li><strong>Hold Alt</strong> constantly to highlight interactive objects. Many quest items and loot are hidden in plain sight.</li>
+                <li><strong>Press ~ (tilde)</strong> to see character outlines through walls — blue for allies, yellow for neutral NPCs, red for hostiles.</li>
+                <li><strong>Waypoints</strong> are fast travel points. You can teleport to any discovered waypoint from anywhere on the surface (not underground or in combat).</li>
+                <li><strong>Jump everywhere.</strong> Gaps, rubble, and broken bridges often hide secret areas. Characters with high STR jump farther.</li>
+                <li><strong>Shoot everything suspicious.</strong> Cracked walls, hanging objects, ropes holding bridges — many environmental puzzles are solved with an arrow.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-d20"/></svg> Skill Check Strategy</h3>
+            <ul>
+                <li><strong>Choose the right character:</strong> Before a dialogue check, switch to the character with the highest relevant skill. The game defaults to your selected character.</li>
+                <li><strong>Cast Guidance first:</strong> Free +1d4 to any ability check. Shadowheart or any Cleric/Druid should have this ready at all times.</li>
+                <li><strong>Enhance Ability:</strong> A Level 2 spell that gives advantage (roll twice, take higher) on a specific ability's checks. Great before important conversations.</li>
+                <li><strong>Friends cantrip:</strong> Gives advantage on Charisma checks but the target becomes hostile afterward. Use on traders right before leaving town forever.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-coins"/></svg> Economy &amp; Trading</h3>
+            <ul>
+                <li><strong>Charisma affects prices.</strong> Always trade with your highest-CHA character. A 20 CHA character gets significantly better buy/sell rates.</li>
+                <li><strong>Sell with "Wares":</strong> Right-click junk items → "Add to Wares." At any merchant, click "Sell All Wares" for instant cleanup.</li>
+                <li><strong>Traders restock</strong> after every long rest. If you need more potions, scrolls, or gold from a vendor, rest and come back.</li>
+                <li><strong>Bartering:</strong> You can mix gold and items on both sides of a trade. If a vendor doesn't have enough gold, balance the deal with their items.</li>
+                <li><strong>Steal it back:</strong> After selling items to a trader, you can pickpocket them to retrieve expensive items while keeping the gold. (Save first!)</li>
+            </ul>
+
+            <div class="tip-box">The <strong>Detect Thoughts</strong> spell (Level 2) and <strong>Speak with Dead</strong> (Level 3) unlock entire questlines and dialogue branches invisible to other players. Prioritize learning these.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- INVENTORY -->
+        <!-- ============================================================ -->
+        <div class="card" id="inventory">
+            <h2>
+                <svg class="section-icon"><use href="#ico-backpack"/></svg>
+                Inventory Management
+            </h2>
+
+            <h3><svg class="sub-icon"><use href="#ico-backpack"/></svg> Organization System</h3>
+            <ul>
+                <li><svg class="icon-inline"><use href="#ico-fighter"/></svg> <strong>The Mule:</strong> Your highest-STR character carries all heavy gear, weapons, and junk to sell.</li>
+                <li><svg class="icon-inline"><use href="#ico-wizard"/></svg> <strong>The Librarian:</strong> Your INT-based character carries all scrolls and books (Wizards can learn from scrolls).</li>
+                <li><svg class="icon-inline"><use href="#ico-rogue"/></svg> <strong>The Locksmith:</strong> Your Rogue carries all lockpicks and trap disarm kits.</li>
+                <li><svg class="icon-inline"><use href="#ico-cleric"/></svg> <strong>The Medic:</strong> Your healer carries backup healing potions for emergencies.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-campfire"/></svg> Weight Management</h3>
+            <ul>
+                <li><strong>Send food to camp:</strong> Right-click any food item → "Send to Camp." Camp supplies are incredibly heavy and shouldn't be in your adventure inventory.</li>
+                <li><strong>Use pouches:</strong> Create one container (pouch/backpack) per character for consumables. In combat, open the pouch instead of scrolling through your whole inventory.</li>
+                <li><strong>Discard alchemy ingredients</strong> you're not using. They add up quickly. Keep only what you actively craft.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-potion"/></svg> Essential Consumables</h3>
+            <ul>
+                <li><strong>Potion of Speed</strong> — Grants an extra action for 3 turns. The most powerful consumable in the game. Use on your damage dealer.</li>
+                <li><strong>Elixirs</strong> — Last until your next long rest! One active at a time. Use an elixir every morning at camp for a permanent daily buff.</li>
+                <li><strong>Scrolls</strong> — Any character can use scrolls of their class's spell list. Even non-casters can use scrolls with a higher DC check.</li>
+                <li><strong>Throwables</strong> — Alchemist's Fire, Acid Vials, Holy Water. These don't use spell slots and can be thrown as an action. Great on non-caster turns.</li>
+                <li><strong>Coatings &amp; Poisons</strong> — Apply to weapons for bonus damage. Drop a poison bottle on the ground, then dip all party weapons into the puddle—it persists for days.</li>
+            </ul>
+
+            <div class="warning-box">Elixirs replace each other — drinking a new elixir cancels the previous one. Choose wisely each morning.</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- RESTING -->
+        <!-- ============================================================ -->
+        <div class="card" id="resting">
+            <h2>
+                <svg class="section-icon"><use href="#ico-rest"/></svg>
+                Resting &amp; Camp
+            </h2>
+
+            <h3><svg class="sub-icon"><use href="#ico-campfire"/></svg> Short Rest vs Long Rest</h3>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(230,126,34,0.15)">
+                        <svg style="fill:var(--orange)"><use href="#ico-campfire"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--orange)">Short Rest (Free)</h4>
+                        <p>Restores 50% of max HP. 2 available per long rest. Also restores: Warlock spell slots, Fighter Action Surge, Monk Ki, Bard Inspiration, Cleric Channel Divinity, Druid Wild Shape.</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(155,89,182,0.15)">
+                        <svg style="fill:var(--purple)"><use href="#ico-rest"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h4 style="color:var(--purple)">Long Rest (40 Supplies)</h4>
+                        <p>Fully restores HP, ALL spell slots, ALL abilities. Resets short rests to 2. Advances time and triggers camp events/dialogues. Costs 40 camp supplies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">Short rests are <strong>free</strong> and take no time. Use them aggressively between fights. Many players forget they exist and waste long rests.</div>
+
+            <h3><svg class="sub-icon"><use href="#ico-party"/></svg> Camp Events</h3>
+            <ul>
+                <li>Long resting triggers <strong>companion dialogues, romance scenes, and quest updates</strong>. If a companion has an exclamation mark, long rest soon.</li>
+                <li>Companions not in your active party still hang out at camp. <strong>Visit them regularly</strong> — they have opinions about your choices.</li>
+                <li>Your <strong>camp chest</strong> has unlimited storage. Send everything heavy there.</li>
+                <li>You can change your active party at camp before heading out. Experiment with different companions.</li>
+            </ul>
+
+            <h3><svg class="sub-icon"><use href="#ico-potion"/></svg> Camp Supply Tips</h3>
+            <ul>
+                <li>Food items have different supply values. <strong>Cooked food</strong> provides more camp supplies than raw ingredients.</li>
+                <li>You can long rest with <strong>partial supplies</strong> (minimum 40 is needed for a full rest, but the game does have a partial rest option on lower difficulties).</li>
+                <li>Buy cheap food from vendors if running low. Wine and alcohol are surprisingly good camp supply sources.</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- HOTKEYS -->
+        <!-- ============================================================ -->
+        <div class="card" id="hotkeys">
+            <h2>
+                <svg class="section-icon"><use href="#ico-keyboard"/></svg>
+                Essential Hotkeys (PC)
+            </h2>
+
+            <h3>Combat</h3>
+            <div class="hotkey-grid">
+                <div class="hotkey-item"><span>End Turn</span><kbd>Space</kbd></div>
+                <div class="hotkey-item"><span>Enter Turn-Based</span><kbd>⇧ Space</kbd></div>
+                <div class="hotkey-item"><span>Shove</span><kbd>V</kbd></div>
+                <div class="hotkey-item"><span>Jump</span><kbd>Z</kbd></div>
+                <div class="hotkey-item"><span>Throw</span><kbd>X</kbd></div>
+                <div class="hotkey-item"><span>Toggle Reactions</span><kbd>L</kbd></div>
+                <div class="hotkey-item"><span>Toggle Sneak</span><kbd>C</kbd></div>
+                <div class="hotkey-item"><span>Toggle Weapon</span><kbd>F</kbd></div>
+            </div>
+
+            <h3>Camera &amp; UI</h3>
+            <div class="hotkey-grid">
+                <div class="hotkey-item"><span>Highlight Items</span><kbd>Alt</kbd></div>
+                <div class="hotkey-item"><span>Character Outlines</span><kbd>~</kbd></div>
+                <div class="hotkey-item"><span>Tactical Camera</span><kbd>O</kbd></div>
+                <div class="hotkey-item"><span>Toggle Group</span><kbd>G</kbd></div>
+                <div class="hotkey-item"><span>Select Char 1–4</span><kbd>F1–F4</kbd></div>
+                <div class="hotkey-item"><span>Quicksave</span><kbd>F5</kbd></div>
+                <div class="hotkey-item"><span>Quickload</span><kbd>F8</kbd></div>
+            </div>
+
+            <h3>Menus</h3>
+            <div class="hotkey-grid">
+                <div class="hotkey-item"><span>Inventory</span><kbd>I</kbd></div>
+                <div class="hotkey-item"><span>Character Sheet</span><kbd>N</kbd></div>
+                <div class="hotkey-item"><span>Spellbook</span><kbd>K</kbd></div>
+                <div class="hotkey-item"><span>Map</span><kbd>M</kbd></div>
+                <div class="hotkey-item"><span>Journal / Quest Log</span><kbd>J</kbd></div>
+                <div class="hotkey-item"><span>Alchemy</span><kbd>H</kbd></div>
+            </div>
+
+            <div class="tip-box">Press <kbd>⇧ Space</kbd> (Shift + Space) to enter <strong>Turn-Based Mode</strong> outside of combat. This is essential for navigating traps, sneaking past enemies, and precise positioning.</div>
+        </div>
+
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+    <div class="version" id="versionEl"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

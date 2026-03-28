@@ -1,0 +1,9 @@
+{
+  "name": "BG3 Spoilerless Guide",
+  "short_name": "BG3 Guide",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#b89742",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
